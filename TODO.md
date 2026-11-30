@@ -23,7 +23,7 @@ one untested refactor — not mathematics.
       an older copy of this module's sources (it builds, but deletes those declarations, so do not commit it as it stands).
 - [ ] **Reconcile `lean_MirrleesWelfare` with D1/D3 in writing.** It proves `Q ⊣ T` with `T(q)` terminal in its own restricted
       setting; this module found that direction needs `v` convex. Whether the two are compatible is not settled.
-- [ ] **Confirm `lean_action_ci.yml` goes green, then flip Pages Source (D18, D19).** The
+- [x] **Obsolete (D23, 2026-11-30): the docs and Pages step was removed from CI; do not flip Pages Source.** Original item: **Confirm `lean_action_ci.yml` goes green, then flip Pages Source (D18, D19).** The
       Jekyll scaffold (D18) and the `docgen-action` Ruby-3.4 pin (D19) are in the tree but
       **unpushed and unverified on the runner**. D19 replaced `@v1` (Ruby 3.1.7) with a `main`
       commit SHA (Ruby 3.4) to clear the `sass-embedded >= 3.2` failure; `bundle install` should

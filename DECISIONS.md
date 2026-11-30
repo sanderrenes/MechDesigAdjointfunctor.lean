@@ -417,6 +417,7 @@ cheap and must never fail to compile, or the entire library stops building.
 ---
 
 ## D18 — Give the Pages site a real Jekyll homepage rather than disabling `build-page`.
+*Superseded by D23 (2026-11-30): the docs step was removed from CI.*
 **Date:** 2026-07-17 · **Branch:** `surplus-order` · **Files:** `docs/Gemfile`,
 `docs/_config.yml`, `docs/index.md`, `.gitignore`
 
@@ -463,6 +464,7 @@ jekyll build` both exit 0 on the new lockfile.
 ---
 
 ## D19 — Pin `docgen-action` to a Ruby-3.4 `main` commit; stop pinning gems down to a stale runner.
+*Superseded by D23 (2026-11-30): the docs step was removed from CI.*
 **Date:** 2026-07-18 · **Branch:** `master` · **Files:** `.github/workflows/lean_action_ci.yml`
 
 `docgen-action@v1`'s runner pins **Ruby 3.1.7**. D18 already paid for this once (the
@@ -566,3 +568,24 @@ cases), which needs the module system and v4.35 conversion and a statement-level
 *Nothing pending.* All phases of `PLAN.md` are complete; `TODO.md` lists only
 non-committal ideas — including confirming D18/D19's CI fix (unpushed) and flipping the Pages
 Source to "GitHub Actions" once the Action is green.
+
+---
+
+## D23 — Remove the docs and Pages step from CI
+**Date:** 2026-11-30 · **Branch:** `master` · **Files:** `.github/workflows/lean_action_ci.yml`, `DECISIONS.md`, `TODO.md`
+
+`Lean Action CI` failed at the `docgen-action` step on 2026-11-02 and again on the push of the Palomar port
+(`49dce4c`, 2026-11-30). The `lean-action` build step before it passed both times, so the Lean code builds on the
+runner. The cause of the docgen failure was not read (the logs are admin-only here). Palomar's copy of this
+development had a docs job that ran out of memory on the same runner (many parallel `srcUri.github` jobs).
+
+**Decision (Sander, 2026-11-30):** delete the `docgen-action` step, and with it the `pages: write` and
+`id-token: write` permissions. CI now checks out the repository and runs `lean-action`, which builds the library.
+
+**Consequences.** No API documentation and no Pages deployment from this repository. The `docs/` folder (the Jekyll
+scaffold, `dependency-graph.html`, `functoriality-talk.html`) stays in the tree but nothing builds it. Do **not**
+switch Settings → Pages → Source to "GitHub Actions" (the old `TODO.md` item): leave it or turn Pages off.
+
+**Rejected: port Palomar's docs job** (a separate `docbuild` project, `DOCGEN_SRC=file`, `DISABLE_EQUATIONS=1`).
+It would keep API docs but means maintaining a second Lake project and replacing the Pages deployment of D18/D19.
+Can be revisited if the documentation is wanted again.
