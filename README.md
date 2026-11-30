@@ -47,8 +47,7 @@ V_m(θ)  =  V_m(θ_min)  +  ∫_{θ_min}^{θ} (∂v/∂s)(r.q s, s) ds
 
 Every BIC-IR mechanism over an allocation `r` is the envelope mechanism displaced by a single constant. `T(r)` is the member with rent `0` — the rent-extracting mechanism — so it sits at the *bottom* of its fiber. Hence:
 
-- `adj_T_Q` : **`T ⊣ Q`**, with `T` the **left** adjoint (not `Q ⊣ T`). *Caveat:* stated on all of Mech, its hypotheses `hvLip` and `hW` cannot
-  hold for Myerson, so it is vacuous there (`DECISIONS.md` D22). The regular-subcategory form that avoids this is in `palomar-MD-adjoint-functor` and is not yet ported.
+- `adj_T_Q_impl` : **`T ⊣ Q`** on the regular subcategories `AllocR`/`MechR`, with `T` the **left** adjoint (not `Q ⊣ T`). On all of Mech the uniform Lipschitz hypothesis cannot hold for Myerson (`no_uniform_lipschitz`), which is why the regular form is the headline (`DECISIONS.md` D22, resolved 2026-11-29).
 - `T_initial` : `T(r)` is **initial** in `Mech_r`, not terminal. Individual rationality is what pins the direction — it is used essentially in the counit.
 - `T_full`, `T_faithful` : `T` is **fully faithful**, exhibiting **Alloc** as a coreflective subcategory of **Mech**.
 - `T_preservesColimits`, `Q_preservesLimits` : the usual consequences, with the corrected variance.
@@ -91,10 +90,12 @@ Note also that transfer invariance uses **neither single crossing nor IR** — o
 | File | Contents |
 |------|----------|
 | `Framework.lean` | Categories Mech (surplus-ordered) and Alloc, `surplus`, functor Q, `IC_implies_monotone` |
-| `MasterTheorem.lean` | `T`, `T_wellDefined`, `adj_T_Q`, `T_initial`, Master Theorem, `Mech₀`, `equivAllocMech₀` |
+| `MasterTheorem.lean` | `T`, `T_wellDefined`, `adj_T_Q_impl`, `T_initial`, Master Theorem, `Mech₀`, `equivAllocMech₀` |
 | `MyersonSetting.lean` | Myerson auction instantiation, Revenue Equivalence |
 | `MirrleesSetting.lean` | Mirrlees taxation instantiation, Taxation Principle |
-| `Corollaries.lean` | Corollaries 5.1 and 5.2 as instances of the Master Theorem |
+| `Corollaries.lean` | Corollaries 5.1 and 5.2 as instances of the Master Theorem; `no_uniform_lipschitz`, `no_uniform_hW`, the posted price |
+| `ProductDecomposition.lean` | The equivalence `MechR ≌ AllocR × ℝ≥0`: allocation and rent |
+| `MonotoneResults.lean` | Auction: winning probability, payment and rent are monotone; Mirrlees: tax paid is increasing (IC only) |
 
 ## Proof status — branch `surplus-order`
 
@@ -111,15 +112,15 @@ Build: `lake build` — completes successfully. **Zero sorries.** All results de
 | `typeDeriv_mono_of_alloc_le` | MasterTheorem | The SC step, lifted out; the only ingredient `T.map` needs |
 | `Tmech_surplus_mono` | MasterTheorem | **`T.map`** — from single crossing alone |
 | `T_full`, `T_faithful` | MasterTheorem | `T` fully faithful; Alloc coreflective in Mech |
-| `surplus_split` | MasterTheorem | Envelope theorem in surplus form; the fiber structure |
-| `adj_T_Q` | MasterTheorem | `Adjunction.mkOfUnitCounit`; counit via `surplus_split` + IR |
+| `surplus_split` | MasterTheorem | Envelope theorem in surplus form, integral form by almost-everywhere differentiability; no `hW`, no `hint`; the fiber structure |
+| `adj_T_Q_impl` | MasterTheorem | `Adjunction.mkOfUnitCounit`; counit via `surplus_split` + IR |
 | `T_initial` | MasterTheorem | `T(r)` initial in its fiber (replaces `T_terminal`) |
 | `envelope_transfer_shift` | MasterTheorem | `m.t θ = t*(θ) − V_m(θ_min)`; no boundary condition |
 | `transfer_eq_of_iso` | MasterTheorem | Iso in Mech ⟹ equal transfers (makes the category load-bearing) |
-| `masterTheorem_transferInvariance` | MasterTheorem | Via the iso; relaxed `hV₀` (equal rent) |
+| `masterTheorem_transferInvariance_impl` | MasterTheorem | Equal rent gives equal transfer; no continuity of the allocation |
 | `Mech₀`, `equivAllocMech₀` | MasterTheorem | **Move 3**: `Alloc ≌ Mech₀`, the Taxation Principle |
-| `revenueEquivalence` | Corollaries | Instance of the Master Theorem at `myersonValue` |
-| `taxationPrinciple` | Corollaries | Instance of the Master Theorem at `mirrleesValue` |
+| `revenueEquivalence_impl` | Corollaries | Instance of the Master Theorem at `myersonValue`; any monotone allocation |
+| `mirrlees_transferInvariance_impl`, `taxationPrinciple_impl` | Corollaries, Framework | Revenue equivalence at `mirrleesValue`; the transfer is a function of the allocation (IC only) |
 | `myerson_expectedRevenue` | MyersonSetting | IBP via `integral_hasStrictDerivAt` |
 
 ### Honest notes for a referee

@@ -105,13 +105,18 @@ master-theorem chain: `surplus_hasDerivWithinAt` derives it from `hIC` via the M
 squeeze, and `surplus_lipschitzOn` derives continuity of the surplus from the IC sandwich. The
 theorems *are* now about IC mechanisms — you may describe them that way.
 
-What survives as a hypothesis is `hW`: continuity of `(s, u) ↦ ∂_θ v(q s, u)` at the diagonal
-from the upper right. It is stated on the composite because `A` carries no topology. In the
-Myerson setting it is exactly right-continuity of `q`, and the posted price satisfies it.
+**`hW`, `hint` and `cont` are gone (2026-11-29).** The surplus is Lipschitz, hence absolutely continuous,
+hence differentiable almost everywhere; at a differentiability point the IC sandwich pins the derivative to the
+envelope integrand, and the fundamental theorem for absolutely continuous functions gives the integral form
+(`surplus_split`). No continuity of the allocation is needed, neither right nor left, and the integrand need not be
+assumed integrable for an existing mechanism. The one remaining pointwise statement, the right derivative
+`surplus_hasDerivWithinAt`, still takes `hW`; nothing else uses it. What a regular allocation must satisfy is
+`IsRegularAlloc`: Lipschitz in the type along the allocation, and an integrable envelope integrand (needed to define
+`T`). The headline adjunction is `adj_T_Q_impl`, on the regular subcategories `AllocR`/`MechR` (D22).
 
 Two things worth remembering, because they are counter-intuitive:
 
 - **Revenue equivalence needs neither single crossing nor IR.** SC makes `T` a functor; IR
-  orients the adjunction `T ⊣ Q`. Neither is used by `masterTheorem_transferInvariance`.
+  orients the adjunction `T ⊣ Q`. Neither is used by `masterTheorem_transferInvariance_impl`.
 - **`adj_T_Q` has no consumer, and that is correct.** An adjunction is *structure*, not a
   lemma. Do not contrive a dependency on it to make the dependency graph look better.

@@ -213,6 +213,12 @@ and the posted price satisfies it (`PostedPrice.postedPrice_hW`): `q` jumps *up*
 reserve, and `q p = 1`. The reserve-price auction, which the original two-sided `HasDerivAt`
 excluded outright, now sails through the derivation.
 
+**Superseded 2026-11-29.** `hW` is no longer a hypothesis of the envelope theorem `surplus_split` or anything
+built on it: the proof there goes through almost-everywhere differentiability of the Lipschitz surplus, which
+needs no continuity of the allocation. `hW` survives only in `surplus_hasDerivWithinAt` (the pointwise right
+derivative), and `no_uniform_hW` / `postedPrice_hW` remain as theorems about it. The text above is the
+reasoning that led to `hW` and is kept as history.
+
 ---
 
 ## D11 — `hMono` stays a field of `ICIRMechanism`
@@ -550,6 +556,8 @@ say something. Bounding `MyersonAlloc` to `Set.Icc 0 1` would repair `hvLip` onl
 **Done now:** a caveat in the docstring of `adj_T_Q` (comment only; no statement changed). **Not done:** the port of the regular subcategories
 (about 35 declarations: `AllocR`, `MechR`, `TR`, `QR` and their preservation theorems, `masterTheorem_rentExtraction`, the failure
 cases), which needs the module system and v4.35 conversion and a statement-level comparison. Open in `TODO.md`.
+
+**Resolved 2026-11-29:** the Palomar copy's development (state of its PR #8: regular subcategories, the `_impl` theorems, `ProductDecomposition`, `MonotoneResults`) replaced `Framework`, `MyersonSetting`, `MirrleesSetting`, `MasterTheorem` and `Corollaries` here. The full-category `adj_T_Q`, `masterTheorem_existence`/`_isomorphism`/`_transferInvariance`, `revenueEquivalence` and `taxationPrinciple` no longer exist under those names; their regular forms are `adj_T_Q_impl`, `masterTheorem_*_impl`, `revenueEquivalence_impl`, `taxationPrinciple_impl`. `hW`, `hint` and `cont` are gone: the envelope theorem holds for every monotone allocation (a.e. differentiability). Callers in `dialectica-mechanisms`, `dutch-power-markets`, `mechdesign-extensions` and `mechdesign-bridge` were adapted.
 
 ---
 
