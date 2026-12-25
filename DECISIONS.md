@@ -589,3 +589,20 @@ switch Settings → Pages → Source to "GitHub Actions" (the old `TODO.md` item
 **Rejected: port Palomar's docs job** (a separate `docbuild` project, `DOCGEN_SRC=file`, `DISABLE_EQUATIONS=1`).
 It would keep API docs but means maintaining a second Lake project and replacing the Pages deployment of D18/D19.
 Can be revisited if the documentation is wanted again.
+
+---
+
+## D24 — Uniqueness up to rent as its own theorem
+**Date:** 2026-12-25 · **Files:** `MasterTheorem.lean`, `README.md`, `TODO.md`
+
+`masterTheorem_transferInvariance_impl` assumes equal rents. `envelope_transfer_shift` handles any rent, but it assumes
+single crossing because it is stated relative to `T(r)`. The paper states the general comparison without single crossing.
+
+**Decision:** add `transfer_sub_eq_rent_sub` (`t₁ - t₂ = V₂(θ_min) - V₁(θ_min)`) and its schedule form
+`taxSchedule_sub_eq_rent_sub`, both proved from `surplus_split`. The Lipschitz hypothesis is on `r`, once, since both
+mechanisms have that allocation.
+
+**Rejected: generalising `masterTheorem_transferInvariance_impl` itself.** Its statement is advertised in the Palomar copy
+(`Challenge.lean`, `comparator.json`) and its proof is the categorical one, through an isomorphism in **Mech**, which exists
+only at equal rents. **Rejected: two applications of `envelope_transfer_shift`.** Shorter, but it brings in single crossing
+and integrability, which the result does not need.

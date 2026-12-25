@@ -24,6 +24,8 @@ one untested refactor — not mathematics.
 - [x] **Correct the docstring of `Tmech_surplus_le_of_alloc_le`.** DONE 2026-12-25, same text as in the Palomar copy. It called `T(r)`
       revenue-maximal over the up-set of `r`; the theorem bounds surplus, and revenue maximality follows only within a fiber
       (counterexample: `r = 0` against a posted price). Comment only, no statement or proof changed.
+- [x] **State uniqueness of the transfer for unequal rents (D24).** DONE 2026-12-25: `transfer_sub_eq_rent_sub` and
+      `taxSchedule_sub_eq_rent_sub` in `MasterTheorem.lean`, same text as in the Palomar copy. No single crossing.
 - [ ] **Reconcile `lean_MirrleesWelfare` with D1/D3 in writing.** It proves `Q ⊣ T` with `T(q)` terminal in its own restricted
       setting; this module found that direction needs `v` convex. Whether the two are compatible is not settled.
 - [x] **Obsolete (D23, 2026-11-30): the docs and Pages step was removed from CI; do not flip Pages Source.** Original item: **Confirm `lean_action_ci.yml` goes green, then flip Pages Source (D18, D19).** The

@@ -118,6 +118,7 @@ Build: `lake build` — completes successfully. **Zero sorries.** All results de
 | `envelope_transfer_shift` | MasterTheorem | `m.t θ = t*(θ) − V_m(θ_min)`; no boundary condition |
 | `transfer_eq_of_iso` | MasterTheorem | Iso in Mech ⟹ equal transfers (makes the category load-bearing) |
 | `masterTheorem_transferInvariance_impl` | MasterTheorem | Equal rent gives equal transfer; no continuity of the allocation |
+| `transfer_sub_eq_rent_sub`, `taxSchedule_sub_eq_rent_sub` | MasterTheorem | Any rents: transfers (and tax schedules) differ by the difference in rent; no single crossing |
 | `Mech₀`, `equivAllocMech₀` | MasterTheorem | **Move 3**: `Alloc ≌ Mech₀`, the Taxation Principle |
 | `revenueEquivalence_impl` | Corollaries | Instance of the Master Theorem at `myersonValue`; any monotone allocation |
 | `mirrlees_transferInvariance_impl`, `taxationPrinciple_impl` | Corollaries, Framework | Revenue equivalence at `mirrleesValue`; the transfer is a function of the allocation (IC only) |
